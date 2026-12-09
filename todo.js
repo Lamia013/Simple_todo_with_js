@@ -36,11 +36,13 @@ document.addEventListener("DOMContentLoaded", function () {
             li.className = `
                                 flex justify-between items-center gap-3
                                 text-sm border border-[#EAE9E5]
-                                rounded-lg px-3 py-2
+                                rounded-lg
                                 bg-[#FDFDFC]
                                 hover:bg-[#FAFBFC]
                                 hover:border-[#C5D0D9]
                                 transition-colors duration-200
+                                px-3 py-2
+                                max-h-[15vh] overflow-hidden
                             `;
 
             li.dataset.index = index;
