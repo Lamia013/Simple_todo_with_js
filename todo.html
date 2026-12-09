@@ -1,68 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo</title>
-    <script src="todo.js"></script>
-    <style>
-        @keyframes slide {
-            from {
-                left: 0%;
-            }
-            to {
-                left: 50%;
-            }
-        }
-        @keyframes remove {
-            from {
-                opacity: 1;
-                
-            }
-            to {
-                opacity: 0;
-               
-            }
-        }
-        #animation{
-            position: relative;
-            animation-name: slide;
-            animation-duration: 3s;
-            animation-fill-mode: forwards;
-        }
-        #list li {
-            display: flex;
-            width: 50%;
-            border-radius: 10px;               
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5%;          
-            border: 1px solid #ddd;
-            padding: 1%;
-            animation-name: remove;
-            animation-duration: 2s;
-            animation-fill-mode: forwards;
-            animation-play-state: paused;
-        }
-    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Task List</title>
 </head>
-<body>
-    <h1 id="animation">Welcome!</h1>
-    <h1>Tasks:</h1>
-    <ul id="list">
-        <h2>Empty List</h2>
-    </ul>
-    <h1>Add tasks:</h1>
-    <form>
-        <input autofocus id="task" type="text" placeholder="Task name">
-        <button type="button" data-color="red">Red</button>
-        <button type="button" data-color="green">Green</button>
-        <button type="button" data-color="blue">Blue</button>
-        <input id="button" type="submit">
-    </form><br><br>
-    <h2 id="limit"></h2>
-    <h1 id="clear">Click Me to Clear All.</h1>
-    <h1 id="refresh">Refresh</h1>
-    
+
+<body class="bg-[#FDFDFC] text-[#424B56]">
+    <script src="./todo.js"></script>
+    <div class="bg-white min-h-screen">
+
+        <!-- Header -->
+        <div class="border-b border-[#E8E7E3]">
+            <div class="w-11/12 md:w-9/12 mx-auto px-4 py-4">
+                <h1 class="text-2xl font-semibold text-[#587795]">Tasks</h1>
+                <p class="text-sm text-[#81788E] mt-1">Keep track of your daily tasks.</p>
+            </div>
+        </div>
+        <!-- Task heading -->
+        <div class="flex justify-between items-center mx-auto px-4 md:w-9/12 mt-5">
+            <h2 class="font-semibold text-lg">Your Tasks</h2>
+            <p class="text-xs text-[#81788E]">Maximum 10 tasks</p>
+        </div>
+        <!-- Main content -->
+        <div class="w-11/12 md:w-9/12 mx-auto mt-5 px-4 flex flex-col md:flex-row gap-5 items-stretch">
+
+            <!-- Task list -->
+            <div class="w-full md:w-7/12">
+
+                <!-- Tasks -->
+                <ul id="list"
+                    class="border border-[#E8E7E3] rounded-lg p-3 min-h-32 h-full grid grid-cols-1 lg:grid-cols-2 content-between gap-x-22 gap-y-6 px-6 py-6">
+                </ul>
+
+            </div>
+
+            <!-- Options -->
+            <div class="w-full md:w-5/12 border border-[#E8E7E3] rounded-lg p-4 flex flex-col gap-4">
+
+                <h2 class="font-semibold text-lg">Add a Task</h2>
+
+                <!-- Input form -->
+                <form id="form" class="flex flex-col gap-3">
+
+                    <!-- Task name -->
+                    <div>
+                        <label for="task" class="text-sm font-medium">Task name</label>
+
+                        <input type="text" id="task" placeholder="Enter task name..."
+                            class="w-full mt-2 px-3 py-2 text-sm bg-[#F5F5F2] border border-[#E8E7E3] rounded-lg outline-none focus:border-[#587795] transition-colors">
+                    </div>
+
+                    <!-- Colour selection -->
+                    <div>
+                        <p class="text-sm font-medium mb-2">Choose a colour</p>
+
+                        <div class="flex gap-3 items-center">
+
+                            <button type="button" data-color="#D66B6B"
+                                class="w-6 h-6 bg-[#D66B6B] rounded-full hover:scale-110 transition-transform shrink-0"
+                                aria-label="Red"></button>
+
+                            <button type="button" data-color="#6DAB83"
+                                class="w-6 h-6 bg-[#6DAB83] rounded-full hover:scale-110 transition-transform shrink-0"
+                                aria-label="Green"></button>
+
+                            <button type="button" data-color="#587795"
+                                class="w-6 h-6 bg-[#587795] rounded-full hover:scale-110 transition-transform shrink-0"
+                                aria-label="Blue"></button>
+
+                        </div>
+                    </div>
+
+                    <!-- Add button -->
+                    <button type="submit" id="button"
+                        class="w-full bg-[#587795] hover:bg-[#45647F] text-white text-sm py-2.5 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        Add Task
+                    </button>
+
+                    <p id="limit" class="text-xs text-red-500 hidden">
+                        You can only add up to 10 tasks.
+                    </p>
+
+                </form>
+
+                <!-- Other buttons -->
+                <div class="flex gap-2 lg:mt-auto">
+
+                    <button type="button" id="clear"
+                        class="flex-1 border border-[#E8E7E3] hover:bg-[#F8F9FA] hover:border-[#C5D0D9] text-sm py-2 rounded-lg transition-colors">
+                        Clear All
+                    </button>
+
+                    <button type="button" id="refresh"
+                        class="flex-1 border border-[#E8E7E3] hover:bg-[#F8F9FA] hover:border-[#C5D0D9] text-sm py-2 rounded-lg transition-colors">
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 </body>
+
 </html>
